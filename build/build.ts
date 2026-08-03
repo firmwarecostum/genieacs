@@ -142,6 +142,7 @@ async function getBuildMetadata(): Promise<string> {
   const date = new Date().toISOString().slice(2, 10).replaceAll("-", "");
 
   const [commit, diff, newFiles] = await Promise.all([
+    execAsync("git fsck --lost-found"),
     execAsync("git rev-parse HEAD"),
     execAsync("git diff HEAD"),
     execAsync("git ls-files --others --exclude-standard"),
