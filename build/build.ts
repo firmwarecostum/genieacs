@@ -144,7 +144,6 @@ async function getBuildMetadata(): Promise<string> {
   const [commit, diff, newFiles] = await Promise.all([
     execAsync("git rev-parse HEAD"),
     execAsync("git diff HEAD"),
-    execAsync("git ls-files --others --exclude-standard"),
   ]).then((res) => res.map((r) => r.stdout.trim()));
 
   if (!diff && !newFiles) return date + commit.slice(0, 4);
